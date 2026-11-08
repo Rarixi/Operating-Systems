@@ -1,11 +1,15 @@
-"""Round Robin scheduling."""
+"""Round Robin scheduling.
+
+The time quantum defaults to 10 (milliseconds), matching the project
+specification (Silberschatz, Galvin & Gagne, 10th ed., p. 327).
+"""
 from collections import deque
 from typing import List
 
 from ..process import Process
 
 
-def schedule_rr(procs: List[Process], quantum: float = 2.0) -> None:
+def schedule_rr(procs: List[Process], quantum: float = 10.0) -> None:
     for p in procs:
         p.remaining_time = p.burst_time
 

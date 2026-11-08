@@ -5,7 +5,7 @@ from typing import List
 from ..process import Process
 
 
-def schedule_sjf_nonpreemptive(procs: List[Process]) -> None:
+def schedule_sjf(procs: List[Process]) -> None:
     remaining = list(procs)
     clock = 0.0
 

@@ -1,7 +1,7 @@
 """Priority scheduling: non-preemptive and preemptive.
 
-Lower priority value means higher priority, matching the textbook's
-convention.
+Higher priority value means higher priority (range 1-10), matching the
+project specification (Silberschatz, Galvin & Gagne, 10th ed., p. 327).
 """
 import math
 from typing import List
@@ -19,7 +19,7 @@ def schedule_priority_nonpreemptive(procs: List[Process]) -> None:
             clock = min(p.arrival_time for p in remaining)
             continue
 
-        best = min(ready, key=lambda p: (p.priority, p.arrival_time))
+        best = min(ready, key=lambda p: (-p.priority, p.arrival_time))
         best.start_time = clock
         best.started = True
         clock += best.burst_time
@@ -40,7 +40,7 @@ def schedule_priority_preemptive(procs: List[Process]) -> None:
             clock = min(p.arrival_time for p in remaining)
             continue
 
-        best = min(ready, key=lambda p: p.priority)
+        best = min(ready, key=lambda p: -p.priority)
         if not best.started:
             best.start_time = clock
             best.started = True

@@ -16,7 +16,7 @@ from scheduler_sim.schedulers import (  # noqa: E402
     schedule_priority_nonpreemptive,
     schedule_priority_preemptive,
     schedule_rr,
-    schedule_sjf_nonpreemptive,
+    schedule_sjf,
     schedule_srtf,
 )
 
@@ -24,7 +24,7 @@ SIZES = [10, 50, 100, 500, 1000, 5000]
 
 ALGORITHMS = {
     "fcfs": schedule_fcfs,
-    "sjf_nonpreemptive": schedule_sjf_nonpreemptive,
+    "sjf_nonpreemptive": schedule_sjf,
     "srtf": schedule_srtf,
     "priority_nonpreemptive": schedule_priority_nonpreemptive,
     "priority_preemptive": schedule_priority_preemptive,

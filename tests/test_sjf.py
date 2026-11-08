@@ -5,7 +5,7 @@ Same three processes as test_fcfs.py. At t=8 (when P1 finishes), both P2
 """
 from scheduler_sim.metrics import compute_metrics
 from scheduler_sim.process import Process
-from scheduler_sim.schedulers import schedule_sjf_nonpreemptive
+from scheduler_sim.schedulers import schedule_sjf
 
 
 def test_sjf_matches_hand_worked_example():
@@ -15,7 +15,7 @@ def test_sjf_matches_hand_worked_example():
         Process(pid=3, arrival_time=1.0, burst_time=1.0),
     ]
 
-    schedule_sjf_nonpreemptive(procs)
+    schedule_sjf(procs)
     m = compute_metrics(procs)
 
     by_pid = {p.pid: p for p in procs}
